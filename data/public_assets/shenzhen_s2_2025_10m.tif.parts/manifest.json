@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "filename": "shenzhen_s2_2025_10m.tif",
+  "bytes": 217365986,
+  "sha256": "cfa90236ebe7af7567ccdecc582c607f7bf093d497c50e10ac0e54a615c8e346",
+  "parts": [
+    {
+      "filename": "part-000.bin",
+      "bytes": 33554432,
+      "sha256": "3ff5fd0c8dd0c7683b340df00d0d74c8dd6d7417016bfc074cbb75635c3aa22f"
+    },
+    {
+      "filename": "part-001.bin",
+      "bytes": 33554432,
+      "sha256": "6b3eaf87699d545d02f666e21336eb88b271701c456a6f3d70e213a415b87ce9"
+    },
+    {
+      "filename": "part-002.bin",
+      "bytes": 33554432,
+      "sha256": "fe15742783b1794045ff7f33d30bdeddcce05425c598179edfeff1fc311cc965"
+    },
+    {
+      "filename": "part-003.bin",
+      "bytes": 33554432,
+      "sha256": "08f239f703911a26836b29f991f9f9441244b02fa00b18dd7a56147b18f1420d"
+    },
+    {
+      "filename": "part-004.bin",
+      "bytes": 33554432,
+      "sha256": "9bcbda4b36962a19bf6f0bc062820e090d4537aceee1ca7d89f52379d75b9ce0"
+    },
+    {
+      "filename": "part-005.bin",
+      "bytes": 33554432,
+      "sha256": "fdc1ddfe3ca37c161935a0060b734e24f3cd5d3fdefb17722ec17b1b4ee4e099"
+    },
+    {
+      "filename": "part-006.bin",
+      "bytes": 16039394,
+      "sha256": "b70161ad8c3759c5ba4fc0fed25f21de2e8f29de06066244b06086590fb02a01"
+    }
+  ]
+}

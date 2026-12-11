@@ -9,3 +9,4 @@
 *.tif binary
 *.gpkg binary
 *.png binary
+*.bin binary

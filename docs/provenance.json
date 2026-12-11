@@ -22,13 +22,34 @@
       2,
       1
     ],
-    "resampling": "nearest",
-    "width": 2254,
-    "height": 1133,
-    "pixel_size_m": [
-      39.98669032830524,
-      40.0
+    "resampling": "none",
+    "byte_identical_to_source": true,
+    "sha256": "cfa90236ebe7af7567ccdecc582c607f7bf093d497c50e10ac0e54a615c8e346",
+    "bytes": 217365986,
+    "dtype": [
+      "float64",
+      "float64",
+      "float64",
+      "float64"
     ],
+    "width": 9013,
+    "height": 4532,
+    "pixel_size_m": [
+      10.0,
+      10.0
+    ],
+    "transform": [
+      10.0,
+      0.0,
+      782650.0,
+      0.0,
+      -10.0,
+      2530410.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "nodata": null,
     "scene_ids": null,
     "scene_ids_note": "Not retained in supplied raster metadata; do not infer acquisition dates from filename."
   }

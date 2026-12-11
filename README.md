@@ -18,7 +18,15 @@ python -m pytest -q
 python scripts/run_demo.py
 ```
 
-The runner reads the bundled gzip-compressed CSVs directly. No data download or extraction is required. Interactive HTML maps use external basemap tiles only when opened; scientific processing does not require them.
+The runner reads the bundled gzip-compressed CSVs directly. The original 10 m satellite TIFF is stored as byte fragments in Git and automatically reassembled with SHA-256 verification when the tests or AOI Notebook first run. No separate data download is required. Interactive HTML maps use external basemap tiles only when opened; scientific processing does not require them.
+
+To prepare the native-resolution image explicitly:
+
+```bash
+python tools/prepare_public_assets.py
+```
+
+The assembled `data/public_assets/shenzhen_s2_2025_10m.tif` is **byte-for-byte identical to the supplied original**: 9013 x 4532 pixels, four float64 bands, 10 x 10 m pixels, approximately 217 MB. Splitting the file changes neither its spatial resolution nor its numeric precision. Allow disk space for both the committed fragments and the assembled file. No Git LFS service or external image hosting is needed.
 
 A full Windows/Python 3.13 dependency snapshot is available as `requirements-lock-windows-py313.txt`. The portable top-level requirements are used by Linux CI; the lock records the locally tested transitive versions.
 
@@ -34,7 +42,7 @@ Results are written to `outputs/demo/`:
 
 The cleaner may merge synthetic name/address duplicates, so its output count can be below 100,000. This is expected and recorded in the run report.
 
-Example from the synthetic offline run, shown on the lightweight image (not a paper result):
+Example from the synthetic offline run, using the original 10 m image (not a paper result):
 
 ![Synthetic workflow AOI example](docs/demo_four_panel.png)
 
@@ -61,7 +69,7 @@ The bundled sample contains **100,000 synthetic records**, not a subsample, anon
 | `data/sample_public/sz_2025_poi_fake_sample.csv.gz` | Same 17-column core schema as the cleaned private input |
 | `data/sample_public/shenzhen_poi_llm_scored_fake_sample.csv.gz` | Same records plus four deterministic pseudo semantic columns |
 | `data/public_assets/shenzhen_osm_roads.geojson.gz` | Public OSM road geometry and required attributes in WGS84 |
-| `data/public_assets/shenzhen_s2_2025_demo_40m.tif` | Lightweight approximately 40 m derivative of the supplied Shenzhen Sentinel-2 image |
+| `data/public_assets/shenzhen_s2_2025_10m.tif.parts/` | Lossless byte fragments and checksums of the supplied original 10 m Sentinel-2 TIFF |
 
 Names, addresses, IDs, timestamps, ratings and image URLs are generated. IDs start with `FAKE_SZ25_`; photo URLs use the non-resolving `example.invalid` domain. Coordinates use hand-authored Shenzhen business-area priors and public OSM roads. District labels describe generation priors, not a verified administrative spatial join. No private POI rows or private-data-derived distribution estimates were used to generate the sample.
 
@@ -100,7 +108,7 @@ To retain the source graph selection threshold and remove the demo core cap:
 python scripts/run_demo.py --paper-parameters --transformer
 ```
 
-This still uses fake POIs, pseudo semantics and a resampled image, so it **does not reproduce paper results**. Runtime and core counts depend on the data and hardware. Full-precision training may differ across CPU/GPU platforms.
+This still uses fake POIs and pseudo semantics, so it **does not reproduce paper results**. The image itself now retains the original 10 m pixel grid and values without resampling. Runtime and core counts depend on the data and hardware. Full-precision training may differ across CPU/GPU platforms.
 
 ## Privacy And Reproducibility
 
@@ -117,13 +125,13 @@ Code is released under the [MIT License](LICENSE). Bundled road-informed synthet
 
 Roads: Copyright OpenStreetMap contributors. [OpenStreetMap copyright and license](https://www.openstreetmap.org/copyright).
 
-Image: Contains modified Copernicus Sentinel data 2025. The supplied raster has band descriptions but no retained scene/product identifiers or acquisition metadata. Its filename year is not evidence of a specific acquisition date. The lightweight copy is an execution fixture, not an exact remote-sensing acquisition recipe. [Copernicus Sentinel data terms](https://dataspace.copernicus.eu/terms-and-conditions).
+Image: Contains modified Copernicus Sentinel data 2025. The supplied raster has band descriptions but no retained scene/product identifiers or acquisition metadata. Its filename year is not evidence of a specific acquisition date. This release preserves the original supplied TIFF exactly, but does not establish an exact remote-sensing acquisition recipe. [Copernicus Sentinel data terms](https://dataspace.copernicus.eu/terms-and-conditions).
 
 ## Citation And Availability
 
 Repository: https://github.com/shuyuanxing7ian-afk/shenzhen-poi-cbd
 
-When citing this implementation, include the repository URL, release tag `v1.0.0`, and the exact commit used. The accompanying manuscript is titled **Continuous CBD boundary delineation through LLM-assisted semantic and spatial fusion**. Author names, publication venue and DOI are intentionally not invented; add the accepted bibliographic record when available.
+When citing this implementation, include the repository URL, release tag `v1.0.1`, and the exact commit used. Version `v1.0.1` restores the native 10 m image; the superseded `v1.0.0` tag used a downsampled image. The accompanying manuscript is titled **Continuous CBD boundary delineation through LLM-assisted semantic and spatial fusion**. Author names, publication venue and DOI are intentionally not invented; add the accepted bibliographic record when available.
 
 Suggested data-availability wording:
 

@@ -121,6 +121,8 @@ def main():
     if len(aois) != core_count or not aois.geometry.is_valid.all() or (aois.area <= 0).any():
         raise ValueError("Invalid or missing AOI geometries")
     with rasterio.open(aoi_ns["TIF_PATH"]) as src, rasterio.open(aoi_ns["AOI_MASK_TIF_PATH"]) as mask:
+        image_info = {"width": src.width, "height": src.height, "pixel_size_m": list(src.res),
+                      "dtype": list(src.dtypes), "resampling": "none"}
         if src.transform != mask.transform or src.crs != mask.crs or src.shape != mask.shape:
             raise ValueError("AOI mask is not aligned to the input raster")
         rgb = src.read(aoi_ns["RGB_BANDS"], masked=True)
@@ -150,6 +152,7 @@ def main():
         "python_version": platform.python_version(), "platform": platform.system(),
         "selected_core_count": core_count, "boundary_poi_count": boundary_count, "aoi_count": len(aois),
         "invalid_overlay_pixels": invalid_overlay_pixels,
+        "imagery": image_info,
         "elapsed_seconds": round(time.perf_counter() - started, 2), "versions": versions,
     }
     (out / "run_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

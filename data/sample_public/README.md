@@ -40,6 +40,6 @@ The `llm_` prefix matches the method's downstream schema; it does **not** indica
 - Public-road proximity and manually assigned district/business-area priors do not guarantee valid buildings, land use or administrative containment.
 - Duplicate names/addresses can be merged by the original cleaner, changing point coordinates and counts.
 - No CBD ground truth, real-world accuracy measure or manuscript-result reproduction is supported.
-- Coarse imagery and a deterministic semantic fixture cannot validate the original green filtering or LLM model quality.
+- Deterministic semantic fixtures cannot validate LLM model quality; synthetic POIs cannot validate empirical CBD accuracy. The separate public image retains its original 10 m resolution.
 
 Road-informed spatial databases in this directory are supplied under ODbL 1.0, with attribution to OpenStreetMap contributors. See the repository third-party notices. Generated names/ratings do not claim to describe any actual business.

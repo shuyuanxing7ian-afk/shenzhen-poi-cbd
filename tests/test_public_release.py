@@ -6,11 +6,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import rasterio
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.generate_fake_shenzhen_poi_sample import generate
 from scripts.run_demo import execute_cell, load_notebook, validate_fixtures
+from tools.prepare_public_assets import ensure_native_image, file_sha256
 
 
 def test_synthetic_fixture_schema_and_privacy_markers():
@@ -40,12 +42,53 @@ def test_notebooks_have_no_embedded_outputs():
 
 
 def test_public_raster():
-    with rasterio.open(ROOT / "data/public_assets/shenzhen_s2_2025_demo_40m.tif") as src:
+    path = ensure_native_image()
+    manifest = json.loads((ROOT / "data/public_assets/shenzhen_s2_2025_10m.tif.parts/manifest.json").read_text())
+    assert file_sha256(path) == manifest["sha256"]
+    with rasterio.open(path) as src:
         assert src.crs.to_epsg() == 32649
         assert src.descriptions == ("B2", "B3", "B4", "B8")
-        rgb = src.read((3, 2, 1), out_shape=(3, 64, 128))
-        assert np.isfinite(rgb).all()
+        assert (src.width, src.height) == (9013, 4532)
+        assert src.res == (10.0, 10.0)
+        assert src.dtypes == ("float64",) * 4
+        from pyproj import Transformer
+        x, y = Transformer.from_crs(4326, src.crs, always_xy=True).transform(114.0555, 22.5431)
+        row, col = src.index(x, y)
+        rgb = src.read((3, 2, 1), window=rasterio.windows.Window(col, row, 64, 64))
+        assert np.isfinite(rgb).any()
         assert np.count_nonzero(rgb) > 0
+
+
+def test_corrupt_image_part_is_rejected(tmp_path):
+    import hashlib
+    parts = tmp_path / "shenzhen_s2_2025_10m.tif.parts"
+    parts.mkdir()
+    expected = b"original image content"
+    digest = hashlib.sha256(expected).hexdigest()
+    manifest = {"filename": "test.tif", "bytes": len(expected), "sha256": digest,
+                "parts": [{"filename": "part-000.bin", "bytes": len(expected), "sha256": digest}]}
+    (parts / "manifest.json").write_text(json.dumps(manifest))
+    (parts / "part-000.bin").write_bytes(b"damaged image content")
+    with pytest.raises(ValueError, match="Corrupt public raster part"):
+        ensure_native_image(tmp_path)
+    assert not (tmp_path / "test.tif").exists()
+    assert not list(tmp_path.glob("image-*.tmp"))
+
+
+def test_original_image_is_reassembled_exactly(tmp_path):
+    import hashlib
+    parts = tmp_path / "shenzhen_s2_2025_10m.tif.parts"
+    parts.mkdir()
+    blocks = [b"first image bytes", b"second image bytes"]
+    payload = b"".join(blocks)
+    manifest = {"filename": "test.tif", "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest(), "parts": []}
+    for index, block in enumerate(blocks):
+        name = f"part-{index:03d}.bin"
+        (parts / name).write_bytes(block)
+        manifest["parts"].append({"filename": name, "bytes": len(block), "sha256": hashlib.sha256(block).hexdigest()})
+    (parts / "manifest.json").write_text(json.dumps(manifest))
+    assert ensure_native_image(tmp_path).read_bytes() == payload
+    assert ensure_native_image(tmp_path).read_bytes() == payload
 
 
 def test_osm_roads_are_readable():

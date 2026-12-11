@@ -20,7 +20,7 @@ The synthetic POI coordinates are road-informed. The bundled synthetic spatial d
 
 Contains modified Copernicus Sentinel data 2025.
 
-The demonstration raster is a nearest-neighbor, approximately 40 m float32 derivative of the supplied Shenzhen image, with non-finite values replaced by zero nodata. Band descriptions B2/B3/B4/B8 are retained. Scene identifiers, compositing recipe and exact acquisition dates were not present in supplied metadata and are not invented here.
+The raster is the original supplied 10 m float64 Shenzhen TIFF, distributed as lossless byte fragments and reassembled with SHA-256 verification. No pixels, numeric values, nodata values, or metadata are rewritten. Band descriptions B2/B3/B4/B8 are retained. Scene identifiers, compositing recipe and exact acquisition dates were not present in supplied metadata and are not invented here.
 
 Access and use of Copernicus Sentinel data is governed separately by the Sentinel data legal notice, not the code's MIT license or the road database license:
 
