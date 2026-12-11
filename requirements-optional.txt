@@ -1,0 +1,9 @@
+# Install the base requirements first. These enable full notebook/LLM/Transformer paths.
+torch==2.9.1
+ollama==0.6.1
+osmnx==2.1.0
+jupyterlab>=4,<5
+nbconvert==7.17.0
+nbclient==0.10.4
+ipykernel>=6,<8
+tqdm>=4.67,<5

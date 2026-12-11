@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.env
+.env.*
+outputs/
+cache/
+*.pt
+*.pth
+*_executed.ipynb
+data/private/
+data/sz_POI/
+data/sz_TIF/
+*.zip

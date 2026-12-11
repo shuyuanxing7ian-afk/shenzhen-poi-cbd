@@ -1,0 +1,35 @@
+{
+  "source_notebook_sha256": {
+    "shenzhen_POI_cleaning.ipynb": "c32d1b43a5b9f05fb1c69e85c84768b3813c2f17a66e5d89d04f95cacd0ef58d",
+    "shenzhen_POI_llm_analysis.ipynb": "6499bb67363d25171f0301d8a6afee12d676e65fdda940f40bfa5fd34c3c690f",
+    "shenzhen_CBD_poi_graph_identification_step1_3_graph_clean.ipynb": "92d942ff5a607e80d241c989e56337816072bcf15d47578a9a0d40fd66db8b8f",
+    "shenzhen_CBD_road_constrained_AOI_generation_local_polygonize.ipynb": "34648b0338d407c72289302fcefe6483eeacd4f084c59b9739d0aea6e7cff8a5"
+  },
+  "synthetic_seed": 20250710,
+  "synthetic_rows": 100000,
+  "private_poi_rows_read_by_packager": 0,
+  "roads_feature_count": 147003,
+  "imagery": {
+    "crs": "EPSG:32649",
+    "source_band_order": [
+      "B2",
+      "B3",
+      "B4",
+      "B8"
+    ],
+    "rgb_band_indices": [
+      3,
+      2,
+      1
+    ],
+    "resampling": "nearest",
+    "width": 2254,
+    "height": 1133,
+    "pixel_size_m": [
+      39.98669032830524,
+      40.0
+    ],
+    "scene_ids": null,
+    "scene_ids_note": "Not retained in supplied raster metadata; do not infer acquisition dates from filename."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "runs": [
+    {
+      "synthetic_only": true,
+      "input_rows": 100000,
+      "cleaned_rows": 99907,
+      "semantic_mode": "deterministic pseudo-label fixture, not LLM inference",
+      "profile": "demo",
+      "demo_override": {
+        "MIXED_CORE_EFFECTIVE_FUNCTION_Q": 0.35,
+        "max_cores": 4
+      },
+      "transformer_enabled": false,
+      "epochs": null,
+      "selected_core_count": 4,
+      "boundary_poi_count": 298,
+      "aoi_count": 4,
+      "invalid_overlay_pixels": 0,
+      "elapsed_seconds": 21.64,
+      "versions": {
+        "numpy": "2.3.5",
+        "pandas": "3.0.2",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.8.0",
+        "geopandas": "1.1.3",
+        "rasterio": "1.5.0",
+        "shapely": "2.1.2",
+        "networkx": "3.6.1"
+      }
+    },
+    {
+      "synthetic_only": true,
+      "input_rows": 100000,
+      "cleaned_rows": 99907,
+      "semantic_mode": "deterministic pseudo-label fixture, not LLM inference",
+      "profile": "demo",
+      "demo_override": {
+        "MIXED_CORE_EFFECTIVE_FUNCTION_Q": 0.35,
+        "max_cores": 2
+      },
+      "transformer_enabled": true,
+      "epochs": 1,
+      "selected_core_count": 2,
+      "boundary_poi_count": 157,
+      "aoi_count": 2,
+      "invalid_overlay_pixels": 0,
+      "elapsed_seconds": 53.23,
+      "versions": {
+        "numpy": "2.3.5",
+        "pandas": "3.0.2",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.8.0",
+        "geopandas": "1.1.3",
+        "rasterio": "1.5.0",
+        "shapely": "2.1.2",
+        "networkx": "3.6.1"
+      }
+    },
+    {
+      "synthetic_only": true,
+      "input_rows": 100000,
+      "cleaned_rows": 99907,
+      "semantic_mode": "deterministic pseudo-label fixture, not LLM inference",
+      "profile": "demo",
+      "demo_override": {
+        "MIXED_CORE_EFFECTIVE_FUNCTION_Q": 0.35,
+        "max_cores": 4
+      },
+      "transformer_enabled": false,
+      "epochs": null,
+      "selected_core_count": 4,
+      "boundary_poi_count": 298,
+      "aoi_count": 4,
+      "invalid_overlay_pixels": 0,
+      "elapsed_seconds": 23.61,
+      "versions": {
+        "numpy": "2.3.5",
+        "pandas": "3.0.2",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.8.0",
+        "geopandas": "1.1.3",
+        "rasterio": "1.5.0",
+        "shapely": "2.1.2",
+        "networkx": "3.6.1"
+      }
+    },
+    {
+      "synthetic_only": true,
+      "input_rows": 100000,
+      "cleaned_rows": 99907,
+      "semantic_mode": "deterministic pseudo-label fixture, not LLM inference",
+      "profile": "demo",
+      "demo_override": {
+        "MIXED_CORE_EFFECTIVE_FUNCTION_Q": 0.35,
+        "max_cores": 4
+      },
+      "transformer_enabled": false,
+      "epochs": null,
+      "max_train_centers": null,
+      "python_version": "3.13.13",
+      "platform": "Windows",
+      "selected_core_count": 4,
+      "boundary_poi_count": 298,
+      "aoi_count": 4,
+      "invalid_overlay_pixels": 0,
+      "elapsed_seconds": 23.52,
+      "versions": {
+        "numpy": "2.3.5",
+        "pandas": "3.0.2",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.8.0",
+        "geopandas": "1.1.3",
+        "rasterio": "1.5.0",
+        "shapely": "2.1.2",
+        "networkx": "3.6.1",
+        "pyogrio": "0.13.0",
+        "pyproj": "3.7.2",
+        "GDAL": "3.12.1",
+        "GEOS": "3.13.1"
+      }
+    }
+  ],
+  "validation": {
+    "isolated_environment": "Fresh Python 3.13 venv installed from requirements.txt",
+    "unit_tests": "6 passed; includes mocked LLM parser, not actual LLM inference",
+    "generator": "1,000 new road-aware synthetic rows generated successfully",
+    "privacy_audit": "Only allowlisted code and public/synthetic data; Notebook outputs empty; no credential or absolute Windows path patterns found"
+  }
+}
